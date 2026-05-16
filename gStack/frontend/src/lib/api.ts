@@ -30,5 +30,7 @@ export const api = {
   pipelines: () => fetchApi<any>("/api/pipelines"),
   models: () => fetchApi<any>("/api/models"),
   contracts: () => fetchApi<any>("/api/contracts"),
+  audit: () => fetchApi<any>("/api/audit"),
+  agents: () => fetchApi<any>("/api/agents"),
   demoReset: () => fetchApi<any>("/api/demo/reset", { method: "POST" }),
 };

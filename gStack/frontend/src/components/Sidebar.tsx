@@ -13,8 +13,6 @@ import {
   ChevronLeft,
   ChevronRight,
   RotateCcw,
-  Wifi,
-  WifiOff,
 } from "lucide-react";
 import { useEventStore } from "@/stores/event-store";
 import { useSSE } from "@/hooks/useSSE";

@@ -1,19 +1,18 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
-import { X, ChevronRight, Shield, Cpu, Bot, Eye, Brain, Wrench, CheckCircle, GitBranch, Sparkles } from "lucide-react";
-import { api } from "@/lib/api";
+import { useState, useEffect, useCallback } from "react";
+import { X, ChevronRight, Shield, Cpu, Eye, Brain, CheckCircle, GitBranch, Sparkles } from "lucide-react";
 import { useEventStore } from "@/stores/event-store";
 
 const BEATS = [
-  { tag: "DETECT", headline: "Anomaly Detected", agent: "Quality", agentColor: "amber", icon: Eye, thought: "Monitoring data quality metrics... deviation detected in settlement_positions. Status distribution shifted unexpectedly.", phase: "observe" },
-  { tag: "OBSERVE", headline: "Gathering Evidence", agent: "Quality", agentColor: "amber", icon: Eye, thought: "Inspecting affected rows. Comparing current state against last snapshot. 3 positions flipped from SETTLED → FAILED without corresponding trade events.", phase: "observe" },
-  { tag: "DIAGNOSE", headline: "Root Cause Identified", agent: "Quality", agentColor: "amber", icon: Brain, thought: "Root cause: upstream data corruption. No matching events in audit trail. This is an external mutation, not a legitimate state change.", phase: "plan" },
-  { tag: "BRANCH", headline: "Isolation Branch Created", agent: "Pipeline", agentColor: "indigo", icon: GitBranch, thought: "Creating branch_a7f2 to isolate repair work. Main branch remains untouched until validation passes.", phase: "act" },
-  { tag: "REBUILD", headline: "Rebuilding Pipeline", agent: "Pipeline", agentColor: "indigo", icon: Cpu, thought: "Re-materialising silver.validated_positions and gold.settlement_health_daily from corrected raw data. Applying T+2 compliance rules.", phase: "act" },
-  { tag: "VALIDATE", headline: "Validation Passed", agent: "Governance", agentColor: "indigo", icon: Shield, thought: "Running 6 governance contracts against rebuilt data. All pass: kyc_freshness ✓, settlement_t2_window ✓, pii_redaction ✓, settlement_amount_threshold ✓.", phase: "validate" },
-  { tag: "MERGE", headline: "Branch Merged to Main", agent: "Supervisor", agentColor: "emerald", icon: CheckCircle, thought: "All validations green. Approving merge of branch_a7f2 → main. Audit record written. Downstream consumers notified.", phase: "validate" },
-  { tag: "STABLE", headline: "System Stable", agent: "Supervisor", agentColor: "emerald", icon: Sparkles, thought: "All monitors returning to baseline. Incident fully resolved by autonomous agent collaboration. No human intervention required.", phase: "report" },
+  { tag: "DETECT", headline: "Anomaly Detected", agent: "Quality", agentColor: "amber", icon: Eye, description: "Data quality monitors flagged unexpected changes in raw data", thought: "Monitoring data quality metrics... deviation detected in settlement_positions. Status distribution shifted unexpectedly.", phase: "observe" },
+  { tag: "OBSERVE", headline: "Gathering Evidence", agent: "Quality", agentColor: "amber", icon: Eye, description: "Agent inspects affected rows against last known good state", thought: "Inspecting affected rows. Comparing current state against last snapshot. 3 positions flipped from SETTLED → FAILED without corresponding trade events.", phase: "observe" },
+  { tag: "DIAGNOSE", headline: "Root Cause Identified", agent: "Quality", agentColor: "amber", icon: Brain, description: "Diagnosis complete — source data corruption confirmed", thought: "Root cause: upstream data corruption. No matching events in audit trail. This is an external mutation, not a legitimate state change.", phase: "plan" },
+  { tag: "BRANCH", headline: "Isolation Branch Created", agent: "Pipeline", agentColor: "indigo", icon: GitBranch, description: "Work isolated to branch to prevent downstream contamination", thought: "Creating branch_a7f2 to isolate repair work. Main branch remains untouched until validation passes.", phase: "act" },
+  { tag: "REBUILD", headline: "Rebuilding Pipeline", agent: "Pipeline", agentColor: "indigo", icon: Cpu, description: "Re-materialising silver and gold layers from corrected raw data", thought: "Re-materialising silver.validated_positions and gold.settlement_health_daily from corrected raw data. Applying T+2 compliance rules.", phase: "act" },
+  { tag: "VALIDATE", headline: "Validation Passed", agent: "Governance", agentColor: "indigo", icon: Shield, description: "All governance contracts re-checked against rebuilt data", thought: "Running 6 governance contracts against rebuilt data. All pass: kyc_freshness ✓, settlement_t2_window ✓, pii_redaction ✓, settlement_amount_threshold ✓.", phase: "validate" },
+  { tag: "MERGE", headline: "Branch Merged to Main", agent: "Supervisor", agentColor: "emerald", icon: CheckCircle, description: "Supervisor approved — changes promoted to production", thought: "All validations green. Approving merge of branch_a7f2 → main. Audit record written. Downstream consumers notified.", phase: "validate" },
+  { tag: "STABLE", headline: "System Stable", agent: "Supervisor", agentColor: "emerald", icon: Sparkles, description: "All monitors green — incident resolved autonomously", thought: "All monitors returning to baseline. Incident fully resolved by autonomous agent collaboration. No human intervention required.", phase: "report" },
 ];
 
 const PHASE_LABELS: Record<string, { label: string; color: string }> = {

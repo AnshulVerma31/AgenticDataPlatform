@@ -1,10 +1,10 @@
 "use client";
 
-import { Bot, ArrowDown } from "lucide-react";
+import { Bot, ArrowDown, Shield, GitBranch } from "lucide-react";
 
 export function Legend() {
   return (
-    <div className="flex items-center gap-6 px-4 py-2 border-t border-[#1e1e2a] text-[10px] text-[#555]">
+    <div className="flex items-center gap-4 px-4 py-2 border-t border-[#1e1e2a] text-[10px] text-[#555] flex-wrap">
       <span className="flex items-center gap-1.5">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot" /> Healthy
       </span>
@@ -32,9 +32,15 @@ export function Legend() {
         <ArrowDown size={10} className="text-blue-400 animate-flow" /> Data flow
       </span>
       <span className="flex items-center gap-1.5">
-        <Bot size={10} className="text-emerald-400" /> Autonomous agent action
+        <Bot size={10} className="text-emerald-400" /> Agent action
       </span>
-      <span className="ml-auto text-[#555]">Click any table to browse · Edit raw to trigger flow</span>
+      <span className="flex items-center gap-1.5">
+        <GitBranch size={10} className="text-purple-400" /> Branch isolation
+      </span>
+      <span className="flex items-center gap-1.5">
+        <Shield size={10} className="text-indigo-400" /> Governance
+      </span>
+      <span className="ml-auto text-[#555]">Auto-pilot runs full observe→plan→act→validate cycle</span>
     </div>
   );
 }

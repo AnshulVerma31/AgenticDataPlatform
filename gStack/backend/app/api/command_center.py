@@ -62,6 +62,28 @@ def list_incidents():
         return {"incidents": []}
 
 
+@router.get("/audit")
+def audit_trail(limit: int = 50):
+    """Full audit trail."""
+    db = get_db()
+    try:
+        actions = db.execute(
+            f"SELECT * FROM _audit.agent_actions ORDER BY created_at DESC LIMIT {int(limit)}"
+        ).fetchall()
+        cols = ["action_id", "agent_name", "action_type", "target_table", "details", "branch_name", "created_at"]
+        return {"actions": [dict(zip(cols, [_serialize_val(v) for v in row])) for row in actions], "total": len(actions)}
+    except Exception:
+        return {"actions": [], "total": 0}
+
+
+def _serialize_val(v):
+    if v is None:
+        return None
+    if hasattr(v, "isoformat"):
+        return v.isoformat()
+    return v
+
+
 @router.get("/agents")
 def list_agents():
     """List autonomous agents."""

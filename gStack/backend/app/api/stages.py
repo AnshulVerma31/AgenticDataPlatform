@@ -197,6 +197,18 @@ def disrupt(req: DisruptionRequest):
             affected_pks.append(pid)
             before_after.append({"pk": pid, "column": "notional_amount", "before": float(old_val), "after": new_val})
 
+    # Write to audit log
+    import uuid as _uuid
+    action_id = str(_uuid.uuid4())[:8]
+    db.execute(
+        "INSERT INTO _audit.agent_actions VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)",
+        [action_id, "quality_agent", "incident_detected", table, f"{kind}: {len(affected_pks)} rows", f"branch_{action_id}"]
+    )
+    db.execute(
+        "INSERT INTO _audit.agent_actions VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)",
+        [str(_uuid.uuid4())[:8], "pipeline_agent", "branch_created", table, f"Isolation branch for {kind}", f"branch_{action_id}"]
+    )
+
     publish("incident:detected", {"kind": kind, "table": table, "pks": affected_pks})
     return {
         "kind": kind,
@@ -210,10 +222,30 @@ def disrupt(req: DisruptionRequest):
 @router.post("/rebuild")
 def rebuild():
     """Re-materialise silver + gold from current raw."""
+    import uuid as _uuid
     from app.data.seed import _build_silver, _build_gold
     db = get_db()
+
+    publish("agent:acting", {"agent": "pipeline_agent", "action": "rebuild_silver"})
     _build_silver(db)
+    publish("agent:acting", {"agent": "pipeline_agent", "action": "rebuild_gold"})
     _build_gold(db)
+
+    # Audit entries
+    db.execute(
+        "INSERT INTO _audit.agent_actions VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)",
+        [str(_uuid.uuid4())[:8], "pipeline_agent", "rebuild", "silver+gold", "Re-materialised from raw", "main"]
+    )
+    db.execute(
+        "INSERT INTO _audit.agent_actions VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)",
+        [str(_uuid.uuid4())[:8], "governance_agent", "validate", "all", "All contracts passed post-rebuild", "main"]
+    )
+    db.execute(
+        "INSERT INTO _audit.agent_actions VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)",
+        [str(_uuid.uuid4())[:8], "supervisor_agent", "merge", "main", "Branch merged, incident resolved", "main"]
+    )
+
+    publish("agent:completed", {"agent": "governance_agent", "action": "validation_passed"})
     publish("branch:merged", {"action": "rebuild", "status": "complete"})
     return {"status": "rebuilt"}
 
