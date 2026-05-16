@@ -1,58 +1,63 @@
-# H1: Salesforce is NOT Best-in-Class for Predictive Analytics
+# H5: Production Hardening Proof — Demonstrating Enterprise-Grade Agentic Operations
 
 **Parent**: `prudential-salesforce-ai-roadmap/problem.md`
 
 ## Context
 
-Prudential is evaluating whether Salesforce Einstein (Prediction Builder, Discovery) can serve as its primary predictive analytics platform for insurance-grade models — or whether Azure ML, Databricks, GCP Vertex AI are materially superior. The guiding principle demands Salesforce prove best-in-class status; incumbency alone is insufficient.
+The most common objection to agentic data engineering is: "This looks like a prototype — how do we know it works in production?" The demonstration must prove that autonomous data platform operations are not a toy but an enterprise-grade operational model — with monitoring, failure handling, rollback, audit trails, and gradual autonomy paths that satisfy both enterprise reliability requirements and regulatory mandates.
 
-Prudential's priority use cases (group 1.1: Intelligence target and sales pitch) include hyper-personalized product offering, value-based segmentation, next-best-action, and pre-sales intelligence — all requiring sophisticated predictive models operating at scale on rich customer data.
+This sub-problem addresses how to visually demonstrate production readiness — showing that agents can fail gracefully, self-heal, generate audit trails, and operate at varying autonomy levels with human oversight. This is the credibility proof that converts skeptics.
+
+Previous research on predictive analytics (model lifecycle, production deployment) provides context on enterprise ML requirements. This sub-problem extends that by focusing on how to DEMONSTRATE production-grade operations visually.
 
 ## Core Question
 
-Are Salesforce Einstein's predictive analytics capabilities (Einstein Discovery, Prediction Builder, Data Cloud ML) genuinely competitive with Azure ML / Databricks / GCP Vertex AI for insurance-specific predictive models — or are they materially inferior in model sophistication, scalability, and data handling?
+How should production readiness of agentic data engineering be visually demonstrated — specifically failure handling, self-healing, audit trail generation, and gradual autonomy — in a way that satisfies enterprise reliability concerns and regulatory requirements for financial services?
 
 ## Scope
 
 **In Scope**:
-- Einstein Discovery and Prediction Builder capabilities (model types, feature engineering, scalability)
-- Comparison with Azure ML, Databricks ML, GCP Vertex AI for equivalent tasks
-- Insurance-specific requirements: underwriting risk, claims prediction, CLV, churn propensity
-- Data volume and complexity requirements for insurance predictive models
-- Mapping Prudential's priority use cases (1, 7, 12) to platform capabilities
+- Agent failure handling demonstrations — injected failures, autonomous detection, escalation, and recovery
+- Self-healing pipeline visualization — showing agents responding to schema changes, data drift, source outages
+- Audit trail generation by agents — who did what, why, when — as visually inspectable records
+- Gradual autonomy demonstration — human-in-the-loop → supervised → fully autonomous progression
+- Regulatory compliance visualization — how agent operations meet SOX, GDPR, state insurance requirements
+- Comparison of reliability patterns: Agentforce vs. open frameworks in failure scenarios
 
 **Out of Scope**:
-- Generative AI capabilities (covered by H2)
-- Real-time engagement/NBA execution (covered by H5)
-- Data platform architecture (covered by H4)
-- Pricing and commercial terms
+- Normal-state agent behavior visualization (covered by H1/agentic-ai)
+- Architecture topology (covered by H2/data-platform-mlops)
+- Audience-specific narrative framing (covered by H3/customer-engagement)
+- Head-to-head capability comparison (covered by H4/generative-ai)
 
 ## Success Criteria
 
-- [ ] Clear capability comparison across model types, feature engineering, scalability, and customization
-- [ ] Evidence of Einstein's specific limitations for insurance-grade models (or evidence it is competitive)
-- [ ] Assessment of whether priority use cases (hyper-personalized offering, segmentation, NBA scoring) can be adequately served by Einstein vs. alternatives
-- [ ] Verdict: Salesforce best-in-class, competitive, or inferior — with supporting evidence
+- [ ] Designed compelling failure-injection demonstrations showing agent self-healing
+- [ ] Defined audit trail visualization that satisfies compliance officer inspection
+- [ ] Created gradual autonomy demonstration (3 levels) with clear visual indicators of human involvement
+- [ ] Established how regulatory requirements (SOX, GDPR) are met by agent-generated audit trails
+- [ ] Compared production-readiness story: Agentforce guardrails vs. open-framework reliability patterns
 
 ## Sub-Hypotheses to Test
 
-### H1.1: Einstein's modeling capabilities are constrained relative to full ML platforms
-- **Test**: Compare model types, feature engineering, custom algorithm support, and scalability across platforms
-- **Data needed**: Einstein Discovery feature limits vs. Databricks/Azure ML/Vertex AI capabilities; benchmark studies
+### H5.1: Agent failure handling and self-healing demonstrations prove production readiness more convincingly than uptime SLAs
+- **Test**: Inject failures and show agents detecting, escalating, and recovering; measure audience confidence in production readiness
+- **Data needed**: Agent reliability patterns; failure injection frameworks; self-healing architectures; insurance operational resilience requirements
 
-### H1.2: Insurance-specific predictive models require data volumes and complexity beyond Salesforce's architecture
-- **Test**: Assess data volume limits, real-time scoring throughput, and ability to incorporate external data
-- **Data needed**: Data Cloud ingestion limits; comparative throughput benchmarks; insurance ML case studies
+### H5.2: Agent-generated audit trails satisfy regulatory requirements and are visually inspectable
+- **Test**: Show complete audit trail from agent-executed pipeline; demonstrate regulatory query response; compare to traditional logs
+- **Data needed**: Insurance regulatory audit requirements; agent trace-to-audit-trail patterns; compliance officer UX
 
-### H1.3: Prudential's priority use cases require capabilities that favor open platforms
-- **Test**: Map use cases 1, 7, 12 to platform capability requirements
-- **Data needed**: Feature requirements for next-best-action scoring, customer segmentation at scale
+### H5.3: Gradual autonomy demonstration (human-in-loop → supervised → fully autonomous) shows a credible adoption path
+- **Test**: Show same agent at three autonomy levels with visual indicators of human approval requirements
+- **Data needed**: Human-in-the-loop patterns; autonomy level visualization; change management for AI adoption
 
 ## Research Priorities
 
 | Priority | Question | Why It Matters |
 |----------|----------|----------------|
-| Must | What model types and custom algorithms does Einstein support vs. full ML platforms? | Determines ceiling of what's achievable |
-| Must | What are Einstein's data scale limits for training and scoring? | Insurance models need large, complex datasets |
-| Should | How do Prudential's specific use cases (personalized offering, segmentation) map to platform capabilities? | Connects platform verdict to business need |
-| Could | Are there insurance companies successfully using Einstein for predictive analytics at scale? | Social proof / counter-evidence |
+| Must | What failure scenarios are most compelling for demonstrating agent self-healing in data engineering? | The right failure scenario makes production-readiness viscerally obvious |
+| Must | How should agent audit trails be visualized for compliance officer audiences? | Regulatory acceptance is a gate for enterprise adoption |
+| Should | What does a "gradual autonomy" model look like visually for data engineering agents? | Addresses "how do we get there?" — the adoption path question |
+| Should | How do Agentforce reliability/guardrails compare to open-framework patterns for failure handling? | Platform comparison in the production dimension |
+| Could | What insurance-specific operational resilience requirements apply to autonomous data operations? | Regulatory specificity strengthens the compliance argument |

@@ -1,58 +1,63 @@
-# H2: Salesforce is NOT Best-in-Class for Generative AI
+# H4: Platform Contrast Methodology — Visually Proving Open Platform Superiority
 
 **Parent**: `prudential-salesforce-ai-roadmap/problem.md`
 
 ## Context
 
-Salesforce has embedded generative AI across its platform via Einstein GPT (now Einstein Copilot / AI), leveraging partnerships with OpenAI and its own models. The question is whether this intermediated access provides genuine value over direct model access via Azure OpenAI, GCP Vertex AI, or AWS Bedrock — particularly given insurance-specific needs for customization, data governance, and model flexibility.
+The platform recommendation (Salesforce vs. Azure/Databricks/OSS) becomes self-evident when identical tasks are executed on BOTH platforms and the differences in capability, observability, and extensibility are visually apparent. Written comparisons are debatable; live side-by-side execution is not.
 
-Prudential's agent experience roadmap includes several GenAI-intensive use cases: AI pre-pitch support (use case 6), live sales coaching (8), AI coaching for leaders (16), personalized training modules (17), and live coaching assistant (18).
+This sub-problem addresses the methodology for constructing compelling visual platform comparisons — identifying the tasks that best expose platform differences, the metrics that make capability gaps quantifiable, and the presentation format that makes the contrast undeniable.
+
+Previous research on generative AI (Einstein GPT vs. Azure OpenAI/Vertex AI) provides one dimension of platform comparison. This sub-problem extends that by defining the visual methodology for making ALL platform contrasts tangible through execution.
 
 ## Core Question
 
-Does Salesforce's embedded generative AI (Einstein GPT/Copilot) offer meaningful advantages over direct foundation model access (Azure OpenAI, Vertex AI, Bedrock) for Prudential's insurance agent-facing GenAI use cases — or does it impose constraints on model choice, customization, and data governance that make direct access superior?
+What comparative demonstration methodology — which tasks, which metrics, which visual format — most effectively exposes the capability, observability, and extensibility differences between Salesforce (Agentforce + Data Cloud) and open platforms (Databricks + LangGraph/CrewAI) in a way that makes the platform verdict visually self-evident?
 
 ## Scope
 
 **In Scope**:
-- Einstein GPT / Einstein Copilot capabilities: model selection, fine-tuning, prompt engineering, grounding
-- Salesforce Trust Layer: data masking, toxicity detection, audit logging
-- Comparison with Azure OpenAI Service, GCP Vertex AI, AWS Bedrock for equivalent tasks
-- Insurance-specific requirements: regulatory compliance, data residency, IP protection
-- Mapping Prudential's GenAI use cases (6, 8, 16, 17, 18) to platform capabilities
-- Cost comparison for equivalent GenAI workloads
+- Identifying tasks that expose platform boundaries (cross-system orchestration, lakehouse operations)
+- Agentforce CRM-bounded behavior vs. open framework cross-system reach — visual proof points
+- Data Cloud CDP limitations vs. lakehouse-native operations (schema evolution, time-travel, feature stores)
+- Real-time execution metrics (wall-clock time, compute cost, throughput) as live visual proof
+- Split-screen / dual-execution demonstration formats
+- Fairness and credibility in comparative demonstrations
 
 **Out of Scope**:
-- Predictive/ML models (covered by H1)
-- Agentic multi-step orchestration (covered by H3)
-- General data platform concerns (covered by H4)
+- Individual agent observability design (covered by H1/agentic-ai)
+- Architecture diagram design (covered by H2/data-platform-mlops)
+- Audience tailoring (covered by H3/customer-engagement)
+- Production reliability and failure handling (covered by H5/predictive-analytics)
 
 ## Success Criteria
 
-- [ ] Clear comparison of model availability, fine-tuning depth, and customization flexibility
-- [ ] Assessment of Salesforce Trust Layer vs. direct deployment security/governance controls
-- [ ] Evidence of whether CRM-embedded GenAI creates genuine UX advantage or is merely convenient
-- [ ] Verdict: Salesforce best-in-class, competitive, or inferior — with supporting evidence
+- [ ] Identified 3-5 tasks that most clearly expose platform capability differences when executed side-by-side
+- [ ] Defined visual metrics display format for real-time platform comparison
+- [ ] Designed the split-screen / dual-execution demonstration methodology
+- [ ] Established credibility safeguards (fairness, reproducibility) to prevent dismissal as rigged
+- [ ] Validated that the contrast methodology makes the platform verdict self-evident to skeptical audiences
 
 ## Sub-Hypotheses to Test
 
-### H2.1: Einstein GPT provides limited model choice and fine-tuning compared to direct model access
-- **Test**: Compare available models, fine-tuning options, prompt engineering tooling, model switching flexibility
-- **Data needed**: Einstein GPT model catalog vs. Azure OpenAI / Bedrock / Vertex AI model availability
+### H4.1: Cross-system orchestration tasks visually expose Agentforce's CRM-bounded limitations vs. open framework flexibility
+- **Test**: Demonstrate the same cross-system task on Agentforce vs. LangGraph; show where Agentforce hits boundaries
+- **Data needed**: Agentforce integration limits; MuleSoft dependency; cross-system agent architectures on open frameworks
 
-### H2.2: Prudential's GenAI use cases can be served equally or better by direct model access
-- **Test**: Map use cases 6, 8, 16-18 to platform requirements; assess CRM-embedded GenAI value-add
-- **Data needed**: Comparative cost, latency, customization depth for agent-facing GenAI features
+### H4.2: Lakehouse-native operations expose Data Cloud's CDP limitations when shown side-by-side
+- **Test**: Demonstrate Delta Lake/Iceberg operations that Data Cloud cannot perform; show the gap visually
+- **Data needed**: Data Cloud operation catalog vs. Databricks/Fabric capabilities; lakehouse operation demonstrations
 
-### H2.3: Data governance requirements favor direct model deployments over Salesforce-intermediated access
-- **Test**: Compare data residency, model isolation, prompt/completion logging, IP retention policies
-- **Data needed**: Salesforce Trust Layer specifications vs. Azure/GCP private endpoint capabilities
+### H4.3: Real-time execution metrics displayed during comparative demos add quantitative proof to qualitative visual arguments
+- **Test**: Show wall-clock time, cost, and throughput for identical operations; display as live dashboards
+- **Data needed**: Benchmark scenarios; cost calculators; real-time metrics visualization tools
 
 ## Research Priorities
 
 | Priority | Question | Why It Matters |
 |----------|----------|----------------|
-| Must | What models are available in Einstein GPT vs. Azure OpenAI / Vertex AI, and what fine-tuning is possible? | Model flexibility is table stakes for insurance-specific tasks |
-| Must | How does the Salesforce Trust Layer compare to Azure/GCP private deployment for data governance? | Regulated industry requires robust data controls |
-| Should | For use cases 6, 8, 16-18, does CRM embedding create measurable UX/adoption advantage? | Tests whether Salesforce's integration story has substance |
-| Could | What is the cost differential for equivalent GenAI workloads (Salesforce vs. direct)? | Commercial consideration for total cost of ownership |
+| Must | What specific tasks most dramatically expose Agentforce's cross-system limitations vs. open frameworks? | Task selection determines demo impact |
+| Must | What lakehouse operations (schema evolution, time-travel, feature stores) are impossible in Data Cloud? | These are the visual proof points of platform inferiority |
+| Should | How should split-screen demonstrations be designed for fairness and credibility? | Skeptical audiences will dismiss rigged demos |
+| Should | What real-time metrics are most persuasive during platform comparisons? | Quantitative proof complements qualitative observation |
+| Could | What are the cost/performance benchmarks for identical workloads on both platforms? | TCO argument made visual |

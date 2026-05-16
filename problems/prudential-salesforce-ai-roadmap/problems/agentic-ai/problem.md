@@ -1,58 +1,67 @@
-# H3: Salesforce Agentforce is NOT Best-in-Class for Agentic AI
+# H1: Observable Agent Behaviors — Autonomous Data Engineering Made Visually Legible
 
 **Parent**: `prudential-salesforce-ai-roadmap/problem.md`
 
 ## Context
 
-Salesforce launched Agentforce as its agentic AI platform — enabling autonomous, multi-step AI agents that operate within the Salesforce ecosystem. The agentic AI space is the most rapidly evolving domain in enterprise AI, with competing frameworks (LangChain/LangGraph, CrewAI, AutoGen, Azure AI Agent Service) and hyperscaler offerings maturing quickly.
+The most powerful way to demonstrate "new age agentic data engineering" is to make autonomous agents VISIBLE as they work — showing their reasoning, tool-use, decisions, and error-handling in real-time. This sub-problem addresses how to design demonstrations where AI agents performing data engineering tasks (ingestion, transformation, quality management, lineage tracking) are observable and comprehensible to non-technical audiences.
 
-For Prudential, agentic AI could transform claims processing, policy servicing, automated funnel management (use case 4), and proactive servicing (use case 9). The question is whether Agentforce's CRM-native approach is genuinely superior for insurance workflows that span multiple systems.
+The challenge is that agents are inherently software processes — invisible by default. Making them legible requires deliberate observability design, trace visualization, and narrative framing that transforms background computation into a compelling visual story.
+
+Previous research on Agentforce vs. open frameworks (LangGraph, CrewAI, Azure AI Agent Service) provides the capability baseline. This sub-problem extends that work by asking: how do you make the EXECUTION of these agents visually dramatic and comprehensible?
 
 ## Core Question
 
-Is Salesforce Agentforce genuinely best-in-class for building autonomous AI agents for insurance workflows — or are open frameworks (LangGraph, CrewAI) and hyperscaler agent services (Azure AI Agent Service, Vertex AI Agent Builder) more capable, flexible, and appropriate for multi-system insurance processes?
+How should autonomous data engineering agents be designed and instrumented so that their execution is visually compelling, their reasoning is legible to non-technical audiences, and their superiority (or inferiority) to traditional approaches is immediately obvious through observation?
 
 ## Scope
 
 **In Scope**:
-- Agentforce GA capabilities: agent types, tool use, reasoning, orchestration patterns
-- Comparison with LangGraph, CrewAI, Azure AI Agent Service, Vertex AI Agent Builder
-- Cross-system orchestration capability (beyond Salesforce ecosystem)
-- Insurance workflow requirements: claims, policy servicing, underwriting, compliance checks
-- Human-in-the-loop patterns and guardrails
-- Mapping relevant Prudential use cases (4, 9, 10) to agentic capabilities
+- Agent observability frameworks (LangSmith, Phoenix/Arize, custom tracing) and their visualization capabilities
+- Trace visualization patterns — how to show reasoning chains, tool invocations, and decision points
+- Data quality agent demonstrations — anomaly detection, diagnosis, and autonomous remediation as visual proof
+- Multi-agent orchestration visualization — showing agent-to-agent handoffs and pipeline progression
+- Side-by-side execution framing — traditional pipeline vs. agentic pipeline on identical tasks
+- UX design for non-technical comprehension of agent behavior
 
 **Out of Scope**:
-- Simple chatbots or single-turn GenAI (covered by H2)
-- Predictive model scoring (covered by H1)
-- Customer journey orchestration without autonomy (covered by H5)
+- Architecture topology visualization (covered by H2/data-platform-mlops)
+- Audience-specific narrative design (covered by H3/customer-engagement)
+- Platform comparison methodology (covered by H4/generative-ai)
+- Production reliability and failure handling (covered by H5/predictive-analytics)
 
 ## Success Criteria
 
-- [ ] Clear comparison of agent architecture flexibility, tool integration breadth, and orchestration depth
-- [ ] Assessment of Agentforce's ability to orchestrate across non-Salesforce systems (policy admin, claims engines, underwriting)
-- [ ] Evidence on maturity, reliability, and enterprise readiness of each platform
-- [ ] Verdict: Salesforce best-in-class, competitive, or inferior — with supporting evidence
+- [ ] Identified the most visually dramatic agent behaviors for data engineering (the "wow moments")
+- [ ] Defined observability instrumentation requirements for compelling visualization
+- [ ] Designed at least 3 demonstration scenarios showing autonomous data engineering in action
+- [ ] Established how agent reasoning traces can be rendered comprehensible to non-technical observers
+- [ ] Compared observability and visualization capabilities across platforms (Agentforce vs. LangGraph/CrewAI)
 
 ## Sub-Hypotheses to Test
 
-### H3.1: Agentforce's tool-use and multi-step reasoning are more constrained than open frameworks
-- **Test**: Compare agent architecture flexibility, reasoning depth, tool integration count, error handling
-- **Data needed**: Agentforce GA capabilities vs. LangGraph/Azure Agent architectures; enterprise case studies
+### H1.1: Agent reasoning traces make autonomous data engineering legible to non-technical audiences
+- **Test**: Prototype agent workflows with visible chain-of-thought, tool invocations, and decision points; assess comprehension patterns
+- **Data needed**: Agent observability frameworks; trace visualization patterns; UX research on executive comprehension of AI systems
 
-### H3.2: Agentforce is CRM-bounded and inadequate for cross-system insurance processes
-- **Test**: Assess whether Agentforce agents can orchestrate across policy admin, claims, underwriting engines
-- **Data needed**: Integration architecture, connector availability, MuleSoft dependency, API patterns
+### H1.2: Live data quality agents (detect → diagnose → remediate) are the highest-impact visual proof of agentic data engineering
+- **Test**: Compare audience impact of data quality agent demo vs. static dashboards or written descriptions
+- **Data needed**: Data quality agent architectures; Great Expectations + LangGraph patterns; visual design for autonomous remediation
 
-### H3.3: The agentic AI space is evolving too rapidly for platform lock-in
-- **Test**: Assess pace of change, risk of premature commitment to Agentforce architecture
-- **Data needed**: Release cadence, community adoption metrics, analyst assessments of market maturity
+### H1.3: Multi-agent orchestration demonstrates the paradigm shift more powerfully than single-agent demos
+- **Test**: Compare audience reaction to single-agent vs. multi-agent pipeline demonstrations
+- **Data needed**: Multi-agent frameworks (CrewAI, AutoGen, LangGraph); orchestration visualization tools; insurance data scenarios
+
+### H1.4: Side-by-side execution (traditional vs. agentic) on the same data makes the contrast viscerally obvious
+- **Test**: Run identical tasks both ways; time and narrate; assess whether the visual difference is self-evident
+- **Data needed**: Common data engineering pain points; timing benchmarks; split-screen visual design patterns
 
 ## Research Priorities
 
 | Priority | Question | Why It Matters |
 |----------|----------|----------------|
-| Must | What are Agentforce's GA capabilities for multi-step, multi-system orchestration? | Determines whether it can serve insurance workflows at all |
-| Must | How do open agent frameworks (LangGraph, CrewAI) compare on flexibility and cross-system reach? | The most credible alternatives |
-| Should | Can Agentforce agents operate beyond Salesforce boundaries (via MuleSoft or otherwise)? | Insurance workflows are inherently multi-system |
-| Could | What is the maturity/reliability track record of Agentforce in production? | Enterprise readiness signal |
+| Must | What agent observability tools exist and how do they visualize reasoning traces? | Without visible reasoning, agents are black boxes |
+| Must | What data engineering tasks produce the most visually dramatic agent behavior? | Demo impact depends on choosing the right scenarios |
+| Should | How do multi-agent pipelines visualize agent-to-agent communication and handoffs? | Multi-agent is the "new way" — must be showable |
+| Should | What is the observability gap between Agentforce and open frameworks (LangSmith, Phoenix)? | Platform comparison made visible through observability |
+| Could | What UX patterns make AI reasoning comprehensible to non-technical executives? | Determines whether the demo actually communicates |
