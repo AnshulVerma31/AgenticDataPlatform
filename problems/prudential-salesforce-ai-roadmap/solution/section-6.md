@@ -15,7 +15,7 @@ The recommended architecture distributes critical capabilities across four prima
 | Azure OpenAI | Fine-tuned models (RFT/LoRA), prompt libraries, Private Link configurations | Medium (6-12 months, models portable) | Medium |
 | MuleSoft | Integration logic, API management, Agentforce connectivity | High (tied to Salesforce) | Medium |
 
-**Mitigation strategy**: Adopt open standards aggressively — Apache Iceberg for storage (already native to Data Cloud and Databricks), MCP/A2A for agent interoperability (now at Linux Foundation), and MLflow for experiment portability. Contractually require data export in open formats. Maintain architectural separation between orchestration logic and platform-specific implementations.[^1][^2]
+**Mitigation strategy**: Adopt open standards aggressively — Apache Iceberg for storage (already native to Data Cloud and Databricks), MCP/A2A for agent interoperability (submitted for open governance and expected to mature under industry stewardship), and MLflow for experiment portability. Contractually require data export in open formats. Maintain architectural separation between orchestration logic and platform-specific implementations.[^1][^2]
 
 ### 2. Multi-Platform Governance Complexity
 
@@ -88,7 +88,7 @@ The layered architecture creates integration dependencies that represent single 
 | MuleSoft → core insurance systems | API versioning conflicts | Agentforce agents cannot access policy/claims data | API versioning strategy; contract testing |
 | MCP/A2A agent delegation | Protocol immaturity (< 2 years) | Cross-platform agent handoff fails | Graceful degradation to human routing |
 
-The agentic AI market is at Gartner's "Peak of Inflated Expectations" with 88% of AI agent projects failing pre-production. Standards (MCP, A2A) are less than 2 years old. The risk of integration fragility is elevated during the 2026-2028 maturity trough.[^2]
+The agentic AI market is at Gartner's "Peak of Inflated Expectations" — Gartner projects that more than 40% of agentic AI projects will be canceled by end of 2027. Standards (MCP, A2A) are less than 2 years old. The risk of integration fragility is elevated during the 2026-2028 maturity trough.[^2]
 
 **Mitigation**: Implement circuit breakers at every cross-platform boundary. Design for graceful degradation (agent workflows must function, albeit with reduced AI capability, when any single integration fails). Conduct quarterly architecture reviews to identify emerging fragility. Budget 15-20% of integration engineering capacity for resilience testing.
 

@@ -59,7 +59,7 @@ Models trained on Databricks/Azure ML register their scoring endpoints via Einst
 
 **MCP and A2A Protocol Bridge (Layer 1 ↔ Layer 3)**
 
-For agentic workflows spanning both layers, Model Context Protocol (MCP) servers expose backend systems (policy administration, claims engines, underwriting platforms) to both the LangGraph orchestration layer and Agentforce. The Agent-to-Agent (A2A) protocol — now at Linux Foundation — enables cross-platform delegation: an Agentforce customer-facing agent can delegate complex multi-system tasks to a LangGraph orchestrator without architectural coupling[^2]. MuleSoft provides the Agentforce-side MCP connector; the orchestration layer accesses MCP servers directly.
+For agentic workflows spanning both layers, Model Context Protocol (MCP) servers expose backend systems (policy administration, claims engines, underwriting platforms) to both the LangGraph orchestration layer and Agentforce. The Agent-to-Agent (A2A) protocol — submitted for open governance and expected to mature under industry stewardship — enables cross-platform delegation: an Agentforce customer-facing agent can delegate complex multi-system tasks to a LangGraph orchestrator without architectural coupling[^2]. MuleSoft provides the Agentforce-side MCP connector; the orchestration layer accesses MCP servers directly.
 
 **API-Based Real-Time Scoring (Layer 1 → Layer 3)**
 

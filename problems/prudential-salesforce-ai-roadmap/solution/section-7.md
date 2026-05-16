@@ -8,12 +8,12 @@ These initiatives leverage existing Salesforce licensing and pre-built capabilit
 
 | Initiative | Domain | Deliverable | Investment | Expected Impact |
 |-----------|--------|-------------|------------|-----------------|
-| Agentforce FNOL + Customer Service Agent | Agentic AI | Autonomous claims intake and policy servicing agent | Existing Salesforce licensing | 31% call handling reduction; 27% first-contact resolution improvement |
-| Agentforce Sales Coach (UC6, UC8) | Generative AI | Pre-pitch support and live coaching via Prompt Builder | Existing licensing + configuration | 2-week pilot to full deployment; 35% admin time reduction |
-| Einstein NBA for Agent Recommendations | Customer Engagement | Next-best-action recommendations embedded in FSC console | Existing licensing | 2.3 hrs/day saved per agent; 37% more policies handled |
+| Agentforce FNOL + Customer Service Agent | Agentic AI | Autonomous claims intake and policy servicing agent | Existing Salesforce licensing | Projected 31% call handling reduction; 27% first-contact resolution improvement (based on comparable deployments) |
+| Agentforce Sales Coach (UC6, UC8) | Generative AI | Pre-pitch support and live coaching via Prompt Builder | Existing licensing + configuration | 2-week pilot to full deployment; projected 35% admin time reduction |
+| Einstein NBA for Agent Recommendations | Customer Engagement | Next-best-action recommendations embedded in FSC console | Existing licensing | Projected ~2.3 hrs/day saved per agent; ~37% more policies handled (based on comparable deployments) |
 | Einstein Discovery CRM Predictions | Predictive Analytics | Churn propensity, cross-sell scoring on Salesforce data | Existing licensing | Basic predictive signals active in agent workflows within weeks |
 
-Phase 1 investment: Primarily configuration and change management effort ($50K-$150K in services), leveraging existing Salesforce platform licensing. These initiatives mirror Prudential Financial's documented Agentforce deployment pattern — each wholesaler gaining approximately half a day per week in reclaimed productivity[^1][^5].
+Phase 1 investment: Primarily configuration and change management effort ($50K-$150K in services), leveraging existing Salesforce platform licensing. These initiatives mirror Prudential Financial's documented Agentforce deployment pattern — Salesforce reports that each wholesaler gains approximately half a day per week in reclaimed productivity[^1][^5].
 
 ## Phase 2: Foundation (Months 1-6)
 
@@ -119,7 +119,7 @@ Three dependencies gate the transition from foundation to advanced phases:
 2. **MCP server infrastructure** must be complete before LangGraph orchestration can access backend insurance systems — this gates cross-system agentic workflows (month 5 deadline)
 3. **Azure OpenAI governance framework** must pass security review before fine-tuned models enter production — this gates advanced GenAI deployment (month 5 deadline)
 
-Quarterly architecture reviews should assess whether market evolution (particularly in agentic AI, where Gartner expects a Trough of Disillusionment by 2027-2028) warrants adjustments to platform selections or phasing priorities.
+Quarterly architecture reviews should assess whether market evolution (particularly in agentic AI, where Gartner projects more than 40% of agentic AI projects will be canceled by end of 2027) warrants adjustments to platform selections or phasing priorities.
 
 [^1]: [../predictive-analytics/solution.md](../predictive-analytics/solution.md)
 [^2]: [../generative-ai/solution.md](../generative-ai/solution.md)

@@ -4,7 +4,7 @@ Prudential should adopt Salesforce AI capabilities in one of five assessed domai
 
 ## The Core Finding
 
-Salesforce's AI portfolio (Einstein, Data Cloud, Agentforce) is structurally optimized for CRM-embedded experiences. Where the user is an insurance agent working within Salesforce and the primary data is CRM-native, Salesforce delivers measurable superiority — 2.3 hours saved per agent per day, 37% more policies handled, and 31% faster call handling[^5]. Prudential Financial's own Agentforce deployment validates this directly[^5].
+Salesforce's AI portfolio (Einstein, Data Cloud, Agentforce) is structurally optimized for CRM-embedded experiences. Where the user is an insurance agent working within Salesforce and the primary data is CRM-native, Salesforce delivers measurable superiority — Salesforce reports that Prudential wholesalers "gain back hours each week," with projected metrics based on comparable deployments suggesting approximately 2.3 hours saved per agent per day, 37% more policies handled, and 31% faster call handling[^5].
 
 Outside this domain, Salesforce's architectural constraints — 20M row training limits, zero fine-tuning capability, absent MLOps, and intermediated cross-system access — make it materially inferior to purpose-built platforms that operate at enterprise scale without artificial ceilings[^1][^2][^3][^4].
 
@@ -12,7 +12,7 @@ Outside this domain, Salesforce's architectural constraints — 20M row training
 
 | AI Domain | Salesforce Rating | Recommended Platform | Rationale |
 |-----------|:-----------------:|---------------------|-----------|
-| **Customer Engagement** | Best-in-class | Salesforce (Einstein NBA + Agentforce + FSC) | Only platform embedding AI within the agent's primary system of work; Gartner #1 CRM CEC 2025; Prudential's own validated deployment |
+| **Customer Engagement** | Best-in-class | Salesforce (Einstein NBA + Agentforce + FSC) | Only platform embedding AI within the agent's primary system of work; Gartner Leaders quadrant (top-positioned) in CRM Customer Engagement Center 2025; Prudential's own validated deployment |
 | **Predictive Analytics** | Inferior | Azure ML / Databricks | 20M row cap vs. petabyte-scale; 50 columns vs. hundreds; no deep learning; 50K on-demand predictions/day vs. millions |
 | **Generative AI** | Inferior | Azure OpenAI / Vertex AI | Zero fine-tuning; abstracted model selection; data masking disabled for agents; per-user pricing 2-4x more expensive at scale |
 | **Agentic AI** | Competitive | LangGraph + Agentforce (layered) | Agentforce strong for CRM-adjacent agents; inferior for cross-system orchestration requiring 5+ backend integrations without intermediation |
@@ -32,7 +32,7 @@ Outside this domain, Salesforce's architectural constraints — 20M row training
 
 ## Investment Posture
 
-The recommended architecture is not anti-Salesforce — it positions Salesforce where it genuinely excels while preventing the organization from forcing enterprise AI workloads through a platform architecturally constrained for CRM optimization. Total first-year investment across all domains is estimated at $2.5-4.5M, with Salesforce licensing representing roughly 30-40% of the total — concentrated in the domain where it delivers clear best-in-class value.
+The recommended architecture is not anti-Salesforce — it positions Salesforce where it genuinely excels while preventing the organization from forcing enterprise AI workloads through a platform architecturally constrained for CRM optimization. Total first-year investment across all domains is estimated at $2.4-4.1M, with Salesforce licensing representing roughly 30-40% of the total — concentrated in the domain where it delivers clear best-in-class value.
 
 [^1]: [../predictive-analytics/solution.md](../predictive-analytics/solution.md)
 [^2]: [../generative-ai/solution.md](../generative-ai/solution.md)

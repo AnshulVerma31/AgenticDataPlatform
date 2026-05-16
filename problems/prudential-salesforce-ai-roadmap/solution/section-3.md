@@ -34,12 +34,12 @@ Each criterion is scored on a three-point scale relative to the best available a
 | Capability Depth | 1 — No deep learning, limited to 3 problem types, 50-column max | 3 — Richest agent-facing AI suite with Agentforce, NBA, Journey Builder |
 | Scalability | 1 — 20M row / 50K scoring hard limits | 3 — Enterprise-scale CRM serving 50M+ customer base |
 | Cost Efficiency | 2 — Included in existing licensing but insufficient for needs | 2 — Competitive; embedded approach avoids separate infrastructure |
-| Ecosystem Maturity | 2 — Widely deployed for simple CRM predictions | 3 — Gartner #1, Forrester dominant 12 years, 1,200+ FS customers |
+| Ecosystem Maturity | 2 — Widely deployed for simple CRM predictions | 3 — Gartner Leader (top-positioned), Forrester consistently dominant, 1,200+ FS customers |
 | Lock-in Risk | 2 — Data Cloud offers zero-copy; BYOM available | 2 — High switching cost but justified by structural advantage |
 | Regulatory Fit | 1 — No experiment tracking, limited model governance | 2 — Audit trails within existing governance frameworks |
 | **Composite** | **9/18 — REJECT** | **15/18 — ACCEPT** |
 
-The framework correctly reproduces both verdicts: Einstein rejected for predictive analytics (two automatic disqualifiers on Capability Depth and Scalability), Salesforce accepted for customer engagement (leading on three criteria, competitive on the remainder)[^1][^2].
+The framework correctly reproduces both verdicts: Einstein rejected for predictive analytics (two automatic disqualifiers on Capability Depth and Scalability), Salesforce accepted for customer engagement (leading on three criteria, competitive on the remainder)[^1][^5].
 
 ## Decision Tree for Future Platform Choices
 
@@ -52,7 +52,7 @@ Identify whether the need is primarily orchestration (getting intelligence to us
 Does the incumbent platform have documented architectural limits that fall below current or 3-year projected requirements? The predictive analytics assessment revealed that hard ceilings (20M rows, 50 columns, 25 concurrent requests) are non-negotiable disqualifiers regardless of other strengths[^1]. If ceilings exist below requirements, the platform cannot serve as primary — proceed directly to alternative selection.
 
 **Step 3 — Assess Structural Position**
-Is the candidate platform also the system of record where users work daily? The customer engagement assessment demonstrated that embedded AI achieves 2.3 hours/day productivity gain specifically because it eliminates application switching[^2]. A platform that IS the workflow system carries a durable structural advantage that competitors cannot replicate without replacing the entire system. Weight this heavily.
+Is the candidate platform also the system of record where users work daily? The customer engagement assessment demonstrated that embedded AI achieves significant productivity gains (Salesforce reports Prudential wholesalers "gain back hours each week," with projected metrics based on comparable deployments suggesting approximately 2.3 hours/day) specifically because it eliminates application switching[^5]. A platform that IS the workflow system carries a durable structural advantage that competitors cannot replicate without replacing the entire system. Weight this heavily.
 
 **Step 4 — Score All Six Criteria**
 Apply the scoring methodology above. Require composite score of 12+ with no automatic disqualifiers.
@@ -82,4 +82,4 @@ The framework applies when Prudential faces any of these decision types:
 The framework does NOT apply to tactical feature selection within an already-chosen platform (e.g., which Einstein feature to enable) — those are implementation decisions, not platform decisions.
 
 [^1]: [../predictive-analytics/solution.md](../predictive-analytics/solution.md)
-[^2]: [../customer-engagement/solution.md](../customer-engagement/solution.md)
+[^5]: [../customer-engagement/solution.md](../customer-engagement/solution.md)
