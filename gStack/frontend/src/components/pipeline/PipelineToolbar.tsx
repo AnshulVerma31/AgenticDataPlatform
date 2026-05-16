@@ -1,7 +1,8 @@
 "use client";
 
-import { Camera, RefreshCw, Zap, AlertTriangle, X, Plus } from "lucide-react";
+import { Camera, RefreshCw, Zap, AlertTriangle, X, Plus, Play, Pause, Bot } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 interface Props {
   totalChanges: number;
@@ -11,18 +12,66 @@ interface Props {
   onDisrupt: () => void;
   onSimulate: () => void;
   onClearDiffs: () => void;
+  autoPilot?: boolean;
+  onToggleAutoPilot?: () => void;
+  lastAction?: string | null;
+  lastActionTime?: number;
+  governanceGauge?: React.ReactNode;
 }
 
-export function PipelineToolbar({ totalChanges, hasSnapshot, onSnapshot, onRebuild, onDisrupt, onSimulate, onClearDiffs }: Props) {
+export function PipelineToolbar({
+  totalChanges, hasSnapshot, onSnapshot, onRebuild, onDisrupt, onSimulate, onClearDiffs,
+  autoPilot, onToggleAutoPilot, lastAction, lastActionTime, governanceGauge,
+}: Props) {
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!lastActionTime) return;
+    const interval = setInterval(() => {
+      setElapsed(Math.round((Date.now() - lastActionTime) / 1000));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [lastActionTime]);
+
   return (
-    <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1e1e2a]">
-      <span className="text-[11px] text-[#555] uppercase tracking-wider">Data Pipeline — Raw → Silver → Gold → Consumption</span>
+    <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#1e1e2a]">
+      {/* Governance gauge */}
+      {governanceGauge}
+
+      <div className="w-px h-6 bg-[#1e1e2a] mx-1" />
+
+      <span className="text-[10px] text-[#555] uppercase tracking-wider hidden xl:inline">Data Pipeline</span>
+
       {totalChanges > 0 && (
         <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-900/40 text-amber-400 animate-slam">
           {totalChanges} changes
         </span>
       )}
+
+      {/* Last action ticker */}
+      {lastAction && (
+        <span className="flex items-center gap-1 text-[10px] text-[#555]">
+          <Bot size={10} className="text-emerald-400" />
+          <span className="text-[#888]">{lastAction}</span>
+          <span className="text-[#555]">· {elapsed}s ago</span>
+        </span>
+      )}
+
       <div className="flex-1" />
+
+      {/* Auto-pilot toggle */}
+      <button
+        onClick={onToggleAutoPilot}
+        className={`flex items-center gap-1 px-3 py-1.5 text-[11px] font-medium rounded border transition-colors ${
+          autoPilot
+            ? "bg-emerald-900/30 text-emerald-400 border-emerald-700/50 animate-pulse-dot"
+            : "text-[#888] hover:text-white border-[#1e1e2a] hover:bg-[#1e1e2a]"
+        }`}
+      >
+        {autoPilot ? <Pause size={12} /> : <Play size={12} />}
+        {autoPilot ? "Auto-pilot ON" : "Auto-pilot"}
+      </button>
+
       <button onClick={onSimulate} className="px-3 py-1.5 text-[11px] font-medium rounded bg-amber-600/20 text-amber-400 hover:bg-amber-600/30 border border-amber-600/30 transition-colors">
         <span className="flex items-center gap-1"><Zap size={12} /> Simulate Incident</span>
       </button>
@@ -34,15 +83,15 @@ export function PipelineToolbar({ totalChanges, hasSnapshot, onSnapshot, onRebui
       </button>
       {totalChanges > 0 && (
         <button onClick={onClearDiffs} className="px-3 py-1.5 text-[11px] font-medium rounded text-[#555] hover:text-white border border-[#1e1e2a] transition-colors">
-          <span className="flex items-center gap-1"><X size={12} /> Clear diffs</span>
+          <span className="flex items-center gap-1"><X size={12} /> Clear</span>
         </button>
       )}
       <div className="w-px h-6 bg-[#1e1e2a]" />
       <button onClick={onDisrupt} className="px-3 py-1.5 text-[11px] font-medium rounded text-red-400 hover:bg-red-900/20 border border-red-900/30 transition-colors">
-        <span className="flex items-center gap-1"><AlertTriangle size={12} /> Break Something</span>
+        <span className="flex items-center gap-1"><AlertTriangle size={12} /> Break</span>
       </button>
       <Link href="/studio/kpi" className="px-3 py-1.5 text-[11px] font-medium rounded bg-blue-600 text-white hover:bg-blue-500 transition-colors">
-        <span className="flex items-center gap-1"><Plus size={12} /> New Report</span>
+        <span className="flex items-center gap-1"><Plus size={12} /> Report</span>
       </Link>
     </div>
   );
