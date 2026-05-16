@@ -1,0 +1,10 @@
+.env
+backend/.venv/
+backend/data/
+frontend/node_modules/
+frontend/.next/
+reports/
+pipelines/generated/
+.claude/worktrees/
+__pycache__/
+*.pyc

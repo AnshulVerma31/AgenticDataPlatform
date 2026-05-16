@@ -11,6 +11,22 @@
     "ps:hypothesize": {
       "usageCount": 1,
       "lastUsedAt": 1778932541679
+    },
+    "ps:solve-tree": {
+      "usageCount": 1,
+      "lastUsedAt": 1778932934396
+    },
+    "ps:research": {
+      "usageCount": 1,
+      "lastUsedAt": 1778933022499
+    },
+    "ps:validate": {
+      "usageCount": 2,
+      "lastUsedAt": 1778933936258
+    },
+    "ps:propose": {
+      "usageCount": 1,
+      "lastUsedAt": 1778933978414
     }
   }
 }
