@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einstein Decision Matrix — Prudential</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@page { size: landscape; margin: 0; }
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ffffff;
+  color: #1a1a1a;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  position: relative;
+}
+
+.top-band {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: #ffffff;
+  padding: 28px 48px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+}
+
+.top-band::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c8102e, #e8364b, #c8102e);
+}
+
+.top-message {
+  flex: 1;
+  max-width: 72%;
+}
+
+.top-message h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.top-message h1 em {
+  font-style: normal;
+  color: #e8364b;
+}
+
+.top-message p {
+  font-size: 13px;
+  color: #b0b0b0;
+  line-height: 1.5;
+  max-width: 840px;
+}
+
+.top-icons {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.top-icon {
+  text-align: center;
+}
+
+.top-icon .icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #e8364b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px;
+}
+
+.top-icon .icon-circle svg {
+  width: 18px;
+  height: 18px;
+  fill: #e8364b;
+}
+
+.top-icon span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #999;
+  font-weight: 600;
+}
+
+.top-caption {
+  font-size: 10px;
+  color: #777;
+  margin-top: 12px;
+  text-align: right;
+  font-style: italic;
+}
+
+.main-content {
+  display: flex;
+  height: 830px;
+  padding: 20px 28px 0;
+  gap: 24px;
+}
+
+.left-panel {
+  width: 380px;
+  min-width: 380px;
+  background: #f8f8f9;
+  border-radius: 8px;
+  padding: 20px 18px;
+  border: 1px solid #e8e8e8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.left-panel h2 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #c8102e;
+}
+
+.decision-card {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-left: 3px solid;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.decision-card.use { border-left-color: #c8102e; }
+.decision-card.hybrid { border-left-color: #d4784b; }
+.decision-card.donot { border-left-color: #6b6b6b; }
+
+.decision-card h3 {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.decision-card.use h3 { color: #c8102e; }
+.decision-card.hybrid h3 { color: #d4784b; }
+.decision-card.donot h3 { color: #4a4a4a; }
+
+.decision-card .card-body {
+  font-size: 10.5px;
+  color: #444;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.decision-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.decision-card ul li {
+  font-size: 9.5px;
+  color: #555;
+  padding: 2px 0 2px 12px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.decision-card ul li::before {
+  content: '\2192';
+  position: absolute;
+  left: 0;
+  color: #999;
+  font-size: 9px;
+}
+
+.left-callout {
+  margin-top: auto;
+  background: #1a1a1a;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+.left-callout span {
+  color: #e8364b;
+}
+
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.matrix-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.matrix-grid {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.matrix-col {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.matrix-col.col-use {
+  width: 200px;
+  min-width: 200px;
+}
+
+.matrix-col.col-hybrid {
+  width: 290px;
+  min-width: 290px;
+}
+
+.matrix-col.col-donot {
+  flex: 1;
+}
+
+.col-header {
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+  position: relative;
+}
+
+.col-use .col-header { background: #c8102e; }
+.col-hybrid .col-header { background: #d4784b; }
+.col-donot .col-header { background: #5a5a5a; }
+
+.col-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 6px 8px;
+  font-weight: 600;
+  color: #777;
+  background: #f0f0f0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.col-body {
+  flex: 1;
+  padding: 8px;
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.matrix-item {
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 9px 11px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+}
+
+.matrix-item h4 {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.matrix-item p {
+  font-size: 9px;
+  color: #666;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.col-use .matrix-item {
+  border-left: 3px solid #c8102e;
+  background: #fff8f8;
+}
+
+.col-hybrid .matrix-item {
+  border-left: 3px solid #d4784b;
+}
+
+.col-donot .matrix-item {
+  border-left: 2px solid #ccc;
+}
+
+.matrix-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  min-width: 18px;
+  position: relative;
+}
+
+.matrix-arrows::before,
+.matrix-arrows::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.matrix-arrows.left::before {
+  border-right: 6px solid #d4784b;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  left: 0;
+  top: 45%;
+}
+
+.matrix-arrows.left::after {
+  border-left: 6px solid #d4784b;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  right: 0;
+  top: 55%;
+}
+
+.matrix-arrows.right::before {
+  border-right: 6px solid #888;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  left: 0;
+  top: 45%;
+}
+
+.matrix-arrows.right::after {
+  border-left: 6px solid #888;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  right: 0;
+  top: 55%;
+}
+
+.bottom-band {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  background: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+  padding: 14px 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.bottom-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #c8102e;
+  white-space: nowrap;
+}
+
+.bottom-statement {
+  flex: 1;
+  font-size: 12px;
+  color: #1a1a1a;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.bottom-statement strong {
+  color: #c8102e;
+  font-weight: 700;
+}
+
+.bottom-principle {
+  background: #1a1a1a;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 10px 16px;
+  max-width: 380px;
+  min-width: 320px;
+}
+
+.bottom-principle h5 {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #e8364b;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.bottom-principle p {
+  font-size: 10px;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8.5px;
+  color: #999;
+  padding: 4px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<div class="top-band">
+  <div class="top-message">
+    <h1>Einstein is "use" only when it is the <em>best operating platform</em> — not just an available feature.</h1>
+    <p>For a large enterprise, Einstein should lead only when value is created mainly through CRM workflow, recommendations, tasking, approvals, and embedded user action.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: flex-end;">
+    <div class="top-icons">
+      <div class="top-icon">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <span>Speed</span>
+      </div>
+      <div class="top-icon">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span>Quality</span>
+      </div>
+      <div class="top-icon">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <span>Value</span>
+      </div>
+    </div>
+    <div class="top-caption">Choose the best operating surface, not the most convenient platform.</div>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <div class="left-panel">
+    <h2>How to decide</h2>
+
+    <div class="decision-card use">
+      <h3>Use Einstein</h3>
+      <div class="card-body">Only when the product is fundamentally: recommend → act → track inside CRM workflow.</div>
+      <ul>
+        <li>Users already work in Salesforce</li>
+        <li>Output must become a task, queue item, approval, or visible recommendation</li>
+        <li>Business audit and outcome capture must sit close to CRM</li>
+        <li>Speed-to-value matters more than deep model flexibility</li>
+      </ul>
+    </div>
+
+    <div class="decision-card hybrid">
+      <h3>Use Hybrid / Selective Einstein</h3>
+      <div class="card-body">Use external intelligence, then bring outputs into Salesforce only if CRM actioning improves adoption and measurable execution.</div>
+      <ul>
+        <li>Intelligence clearly belongs outside</li>
+        <li>But a summary, recommendation, or intervention must be shown in CRM</li>
+        <li>Salesforce adds value only as the last-mile action layer</li>
+      </ul>
+    </div>
+
+    <div class="decision-card donot">
+      <h3>Do Not Use Einstein</h3>
+      <div class="card-body">Keep Einstein out when the value is mainly created by the intelligence engine itself.</div>
+      <ul>
+        <li>Custom ML and feature engineering dominate</li>
+        <li>Shared enterprise GenAI / RAG is needed across channels</li>
+        <li>Real-time voice / video / streaming intelligence is required</li>
+        <li>Simulation / optimization / calculators are core</li>
+        <li>Specialized recruiting, learning, compensation, or analytics platforms are better fits</li>
+      </ul>
+    </div>
+
+    <div class="left-callout">
+      <span>Rule:</span> Do not choose Einstein because it exists. Choose it only when it is the best operating surface.
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="matrix-title">Decision matrix across 21 future use cases</div>
+    <div class="matrix-grid">
+
+      <div class="matrix-col col-use">
+        <div class="col-header">Use Einstein</div>
+        <div class="col-label">Clear best-fit Einstein cases</div>
+        <div class="col-body">
+          <div class="matrix-item">
+            <h4>1. AI nudges for agents</h4>
+            <p>Einstein NBA + Flow should lead because the value is in visible recommendations that become actions and tracked outcomes.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>2. Next best action &amp; goal-planning AI</h4>
+            <p>Einstein NBA + Flow is the best fit when recommendations must become action plans, follow-ups, and measurable execution.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix-arrows left"></div>
+
+      <div class="matrix-col col-hybrid">
+        <div class="col-header">Hybrid / Selective Einstein</div>
+        <div class="col-label">Useful only as the CRM-side action layer</div>
+        <div class="col-body">
+          <div class="matrix-item">
+            <h4>1. Pre-sales intelligence engine</h4>
+            <p>Use Einstein only as a thin in-CRM summary surface; keep the intelligence core external.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>2. Automated funnel management</h4>
+            <p>Use Salesforce workflow strongly; add Einstein only if prioritization becomes dynamic and recommendation-led.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>3. AI 'Get Smart' – pre-pitch support</h4>
+            <p>Use Einstein for CRM-grounded briefs or drafts only; keep GenAI / RAG external.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>4. Proactive servicing &amp; admin automation AI</h4>
+            <p>Use Einstein only for human-facing interventions after an external trigger.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>5. Leader coaching insights</h4>
+            <p>Use Einstein only for summaries and follow-up actions inside manager workflow.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>6. Action-oriented real-time performance monitoring</h4>
+            <p>Use Einstein only for intervention tasking after an external detection engine fires.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix-arrows right"></div>
+
+      <div class="matrix-col col-donot">
+        <div class="col-header">Do Not Use Einstein</div>
+        <div class="col-label">Better led by alternate platforms</div>
+        <div class="col-body">
+          <div class="matrix-item">
+            <h4>1. Hyper-personalized product offering</h4>
+            <p>External decisioning platform should lead.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>2. Hyper-personalized campaigning &amp; lead generation</h4>
+            <p>SFMC may activate journeys, but Einstein should not lead the intelligence layer.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>3. Investment earning simulator</h4>
+            <p>External simulation / calculation engine.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>4. Value-based segmentation and prioritization</h4>
+            <p>External scoring; CRM can consume outputs without Einstein.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>5. In-the-moment live sales coach</h4>
+            <p>Real-time conversation AI platform.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>6. Automated reactive servicing</h4>
+            <p>Servicing STP / orchestration platform.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>7. AI-enabled agent profiling</h4>
+            <p>ATS / recruiting platform + scoring service.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>8. Likelihood to succeed model</h4>
+            <p>Databricks / Vertex / PRUAction.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>9. AI-driven pre-interviews and evaluation</h4>
+            <p>Interview AI / ATS / voice-video platform.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>10. Personalized AI-delivered training &amp; coaching</h4>
+            <p>LMS / learning platform + recommendation engine.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>11. AI live coaching assistant</h4>
+            <p>Live coaching / conversation AI platform.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>12. Compensation builder</h4>
+            <p>Compensation rules / planning platform.</p>
+          </div>
+          <div class="matrix-item">
+            <h4>13. Real-time performance monitoring for leaders</h4>
+            <p>BI / streaming analytics platform.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="bottom-band">
+  <div class="bottom-label">Bottom line</div>
+  <div class="bottom-statement">
+    Only <strong>2 of 21</strong> use cases are true Einstein-led cases. <strong>6</strong> justify selective Einstein use as a thin CRM action layer. <strong>13</strong> are better led by alternate platforms.
+  </div>
+  <div class="bottom-principle">
+    <h5>Enterprise Principle</h5>
+    <p>Use Einstein when value is created mainly inside CRM workflow. Do not use Einstein when value is created mainly by the intelligence engine itself.</p>
+  </div>
+</div>
+
+<div class="footer">
+  Salesforce remains important — but only where it is the best operating surface for adoption, workflow, actioning, and business audit.
+</div>
+
+</body>
+</html>
