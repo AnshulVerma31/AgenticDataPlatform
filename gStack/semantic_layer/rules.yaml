@@ -1,0 +1,69 @@
+source: rules
+label: Business Rules
+description: Data quality and governance rules enforced by autonomous agents
+rules:
+  - id: kyc_freshness
+    name: KYC must be re-verified within 90 days
+    kind: data_quality
+    domain: kyc
+    severity: HIGH
+    owner: Compliance
+    expression: "DATE_DIFF('day', last_verified_date, CURRENT_DATE) <= 90"
+    applies_to: [postgres.kyc_positions, excel.kyc_excel_data]
+    enforced_by: quality_agent
+    rationale: "Regulatory requirement (FCA SYSC 6.1) — stale KYC records expose the firm to sanctions risk"
+
+  - id: settlement_t2_window
+    name: Settlement must complete within T+2 window
+    kind: business
+    domain: trading
+    severity: HIGH
+    owner: Trading Ops
+    expression: "DATE_DIFF('day', trade_date, settlement_date) <= 2"
+    applies_to: [postgres.settlement_positions]
+    enforced_by: pipeline_agent
+    rationale: "CSDR mandate requires T+2 settlement; breaches incur cash penalties"
+
+  - id: pii_redaction
+    name: PII fields must never appear in gold layer unmasked
+    kind: governance
+    domain: compliance
+    severity: CRITICAL
+    owner: Data Protection Officer
+    expression: "NOT EXISTS(SELECT 1 FROM gold.* WHERE full_name IS NOT NULL OR date_of_birth IS NOT NULL)"
+    applies_to: [excel.kyc_excel_data]
+    enforced_by: governance_agent
+    rationale: "GDPR Article 25 — data minimisation principle requires PII masking in analytical layers"
+
+  - id: counterparty_uniqueness
+    name: Counterparty IDs must be unique across all positions
+    kind: data_quality
+    domain: trading
+    severity: MEDIUM
+    owner: Data Engineering
+    expression: "COUNT(DISTINCT counterparty_id) = COUNT(counterparty_id) within each position group"
+    applies_to: [postgres.settlement_positions]
+    enforced_by: quality_agent
+    rationale: "Duplicate counterparty records cause reconciliation breaks and regulatory reporting errors"
+
+  - id: market_data_freshness
+    name: Market data must not be staler than 5 minutes during trading hours
+    kind: operational
+    domain: market_risk
+    severity: MEDIUM
+    owner: Market Risk
+    expression: "DATE_DIFF('minute', snapshot_ts, CURRENT_TIMESTAMP) <= 5"
+    applies_to: [mock_api.mock_api_snapshot]
+    enforced_by: quality_agent
+    rationale: "Stale market data leads to incorrect P&L and risk calculations"
+
+  - id: settlement_amount_threshold
+    name: Settlement amounts must be positive and below regulatory threshold
+    kind: business
+    domain: trading
+    severity: HIGH
+    owner: Compliance
+    expression: "notional_amount > 0 AND notional_amount < 100000000"
+    applies_to: [postgres.settlement_positions]
+    enforced_by: pipeline_agent
+    rationale: "Negative or excessively large amounts indicate data corruption or potential money laundering"

@@ -1,0 +1,65 @@
+source: excel
+label: KYC Spreadsheet (Excel Import)
+description: Know-Your-Customer records imported from operations-managed Excel workbooks
+business_owner: Compliance
+tables:
+  - name: kyc_excel_data
+    kind: master
+    description: Master customer KYC records — source of truth for identity verification and risk classification
+    business_owner: Compliance
+    row_count_estimate: 2500
+    grain: one row per customer
+    primary_key: customer_id
+    timestamp_column: last_verified_date
+    columns:
+      customer_id:
+        description: Unique customer identifier
+        type: VARCHAR
+        business_term: Customer ID
+        tags: [join_key]
+      full_name:
+        description: Customer full legal name
+        type: VARCHAR
+        business_term: Customer Name
+        tags: [pii]
+      date_of_birth:
+        description: Customer date of birth
+        type: DATE
+        business_term: Date of Birth
+        tags: [pii]
+      nationality:
+        description: ISO country code of nationality
+        type: VARCHAR
+        business_term: Nationality
+        tags: [dimension]
+      risk_rating:
+        description: Assigned risk level based on KYC assessment
+        type: VARCHAR
+        business_term: Risk Rating
+        tags: [dimension]
+      kyc_status:
+        description: Current KYC verification status
+        type: VARCHAR
+        business_term: KYC Status
+        tags: [dimension]
+      last_verified_date:
+        description: Date of most recent KYC verification
+        type: DATE
+        business_term: Last Verified
+        tags: [metric]
+      pep_flag:
+        description: Politically Exposed Person indicator
+        type: BOOLEAN
+        business_term: PEP Flag
+        tags: [dimension]
+      sanctions_flag:
+        description: Sanctions list match indicator
+        type: BOOLEAN
+        business_term: Sanctions Flag
+        tags: [dimension]
+      source_system:
+        description: Originating system
+        type: VARCHAR
+        business_term: Source
+        tags: [dimension]
+    relationships: []

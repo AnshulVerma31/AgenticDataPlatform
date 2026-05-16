@@ -1,0 +1,92 @@
+source: ontology
+label: Domain Ontology
+description: Conceptual model and controlled vocabularies for the retail banking domain
+concepts:
+  - id: legal_entity
+    label: Legal Entity
+    definition: A person or organisation recognised by law as having rights and obligations.
+    synonyms: [entity, organisation, org]
+    is_a: null
+    instances: []
+
+  - id: counterparty
+    label: Counterparty
+    definition: A legal entity on the other side of a financial transaction.
+    synonyms: [counter party, trading partner, client]
+    is_a: legal_entity
+    instances: [postgres.settlement_positions.counterparty_id]
+
+  - id: financial_event
+    label: Financial Event
+    definition: A time-stamped occurrence in the lifecycle of a financial instrument or obligation.
+    synonyms: [event, transaction event]
+    is_a: null
+    instances: []
+
+  - id: settlement
+    label: Settlement
+    definition: The process of transferring securities and cash to complete a trade.
+    synonyms: [settle, clearing, trade completion]
+    is_a: financial_event
+    lifecycle: [pending, in_progress, settled, failed]
+    instances: [postgres.settlement_positions]
+
+  - id: trade
+    label: Trade
+    definition: An agreement to buy or sell a financial instrument at a specified price.
+    synonyms: [deal, transaction, order]
+    is_a: financial_event
+    instances: []
+
+  - id: kyc_record
+    label: KYC Record
+    definition: A verified identity and risk assessment record for a customer or counterparty.
+    synonyms: [know your customer, identity record, customer verification]
+    is_a: null
+    instances: [excel.kyc_excel_data]
+
+  - id: regulatory_evidence
+    label: Regulatory Evidence
+    definition: Documentation or data point that demonstrates compliance with a regulatory requirement.
+    synonyms: [compliance evidence, audit trail, regulatory proof]
+    is_a: null
+    instances: []
+
+  - id: fx_rate
+    label: FX Rate
+    definition: The exchange rate between two currencies at a point in time.
+    synonyms: [exchange rate, forex rate, currency rate]
+    is_a: null
+    instances: [mock_api.mock_api_snapshot.mid_price]
+
+  - id: market_observation
+    label: Market Observation
+    definition: A point-in-time snapshot of market data including prices, volumes, and quality indicators.
+    synonyms: [market data point, price tick, market snapshot]
+    is_a: null
+    instances: [mock_api.mock_api_snapshot]
+
+taxonomies:
+  - id: settlement_status
+    label: Settlement Status
+    domain: trading
+    values:
+      - { code: PENDING, label: Pending, description: "Trade executed but not yet settled — awaiting T+2 window" }
+      - { code: SETTLED, label: Settled, description: "Securities and cash successfully transferred" }
+      - { code: FAILED, label: Failed, description: "Settlement did not complete within the required window" }
+
+  - id: risk_rating
+    label: Risk Rating
+    domain: kyc
+    values:
+      - { code: LOW, label: Low Risk, description: "Standard risk — routine monitoring only" }
+      - { code: MEDIUM, label: Medium Risk, description: "Enhanced due diligence required" }
+      - { code: HIGH, label: High Risk, description: "Intensive monitoring and senior sign-off required" }
+
+  - id: kyc_status
+    label: KYC Status
+    domain: compliance
+    values:
+      - { code: PASS, label: Verified, description: "All KYC checks passed — customer cleared for activity" }
+      - { code: PENDING, label: Pending Review, description: "KYC documentation submitted but not yet verified" }
+      - { code: FAIL, label: Failed, description: "KYC checks failed — customer restricted from activity" }

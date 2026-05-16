@@ -1,0 +1,69 @@
+source: postgres
+label: Core Banking (PostgreSQL)
+description: Operational database backing the settlement and trading systems
+business_owner: Trading Operations
+tables:
+  - name: settlement_positions
+    kind: transactional
+    description: Individual trade settlement positions tracked from trade date through final settlement
+    business_owner: Trading Ops
+    row_count_estimate: 5000
+    grain: one row per settlement position
+    primary_key: position_id
+    timestamp_column: trade_date
+    columns:
+      position_id:
+        description: Unique identifier for each settlement position
+        type: VARCHAR
+        business_term: Position ID
+        tags: [join_key]
+      trade_date:
+        description: Date the trade was executed
+        type: DATE
+        business_term: Trade Date
+        tags: [dimension]
+      settlement_date:
+        description: Expected settlement date (typically T+2)
+        type: DATE
+        business_term: Settlement Date
+        tags: [dimension]
+      counterparty_id:
+        description: Reference to the counterparty entity
+        type: VARCHAR
+        business_term: Counterparty
+        tags: [join_key]
+      instrument:
+        description: Trading instrument identifier
+        type: VARCHAR
+        business_term: Instrument Code
+        tags: [dimension]
+      currency:
+        description: Settlement currency ISO code
+        type: VARCHAR
+        business_term: Currency
+        tags: [dimension]
+      notional_amount:
+        description: Face value of the position in settlement currency
+        type: DECIMAL(18,2)
+        business_term: Notional Amount
+        tags: [metric, fact]
+      status:
+        description: Current settlement status
+        type: VARCHAR
+        business_term: Settlement Status
+        tags: [dimension]
+      settlement_venue:
+        description: Clearing house or settlement venue
+        type: VARCHAR
+        business_term: Venue
+        tags: [dimension]
+      source_system:
+        description: Originating system identifier
+        type: VARCHAR
+        business_term: Source
+        tags: [dimension]
+    relationships:
+      - from: counterparty_id
+        to: excel.kyc_excel_data.customer_id
+        type: many_to_one
+        description: Each position references a KYC-verified counterparty

@@ -1,0 +1,65 @@
+source: mock_api
+label: Market Data Feed (External API)
+description: Real-time FX rates and market observations streamed from external data providers
+business_owner: Market Risk
+tables:
+  - name: mock_api_snapshot
+    kind: external
+    description: Point-in-time snapshots of FX market data from Bloomberg, Reuters, and ICE feeds
+    business_owner: Market Risk
+    row_count_estimate: 1200
+    grain: one row per FX observation per timestamp
+    primary_key: record_id
+    timestamp_column: snapshot_ts
+    columns:
+      record_id:
+        description: Unique observation identifier
+        type: VARCHAR
+        business_term: Record ID
+        tags: [join_key]
+      snapshot_ts:
+        description: Timestamp of market observation
+        type: TIMESTAMP
+        business_term: Observation Time
+        tags: [dimension]
+      fx_pair:
+        description: Currency pair identifier (e.g. EUR/USD)
+        type: VARCHAR
+        business_term: FX Pair
+        tags: [dimension]
+      bid_price:
+        description: Best bid price at observation time
+        type: DECIMAL(12,6)
+        business_term: Bid Price
+        tags: [metric, fact]
+      ask_price:
+        description: Best ask price at observation time
+        type: DECIMAL(12,6)
+        business_term: Ask Price
+        tags: [metric, fact]
+      mid_price:
+        description: Mid-market price (average of bid and ask)
+        type: DECIMAL(12,6)
+        business_term: Mid Price
+        tags: [metric, fact]
+      volume:
+        description: Trading volume at observation time
+        type: BIGINT
+        business_term: Volume
+        tags: [metric, fact]
+      source:
+        description: Data provider name
+        type: VARCHAR
+        business_term: Data Source
+        tags: [dimension]
+      quality_flag:
+        description: Data quality indicator from source
+        type: VARCHAR
+        business_term: Quality Flag
+        tags: [dimension, dirty]
+      source_system:
+        description: System feed identifier
+        type: VARCHAR
+        business_term: Source System
+        tags: [dimension]
+    relationships: []

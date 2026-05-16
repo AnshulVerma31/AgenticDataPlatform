@@ -1,0 +1,53 @@
+source: reference
+label: Reference Data (DuckDB)
+description: Static lookup tables for codes, calendars, and classifications
+business_owner: Data Engineering
+tables:
+  - name: currency_codes
+    kind: reference
+    description: ISO 4217 currency code lookup table
+    business_owner: Data Engineering
+    row_count_estimate: 30
+    grain: one row per currency
+    primary_key: currency_code
+    columns:
+      currency_code:
+        description: ISO 4217 3-letter code
+        type: VARCHAR
+        business_term: Currency Code
+        tags: [join_key]
+      currency_name:
+        description: Full currency name
+        type: VARCHAR
+        business_term: Currency Name
+        tags: [dimension]
+      decimal_places:
+        description: Standard decimal precision
+        type: INTEGER
+        business_term: Decimal Places
+        tags: [dimension]
+    relationships: []
+  - name: trading_calendar
+    kind: reference
+    description: Business day calendar for settlement date calculations
+    business_owner: Trading Ops
+    row_count_estimate: 365
+    grain: one row per calendar date
+    primary_key: calendar_date
+    columns:
+      calendar_date:
+        description: Calendar date
+        type: DATE
+        business_term: Date
+        tags: [dimension]
+      is_business_day:
+        description: Whether this is a trading business day
+        type: BOOLEAN
+        business_term: Business Day Flag
+        tags: [dimension]
+      market:
+        description: Market this calendar applies to
+        type: VARCHAR
+        business_term: Market
+        tags: [dimension]
+    relationships: []
