@@ -27,6 +27,10 @@
     "ps:propose": {
       "usageCount": 1,
       "lastUsedAt": 1778933978414
+    },
+    "ps:synthesize": {
+      "usageCount": 1,
+      "lastUsedAt": 1778934470822
     }
   }
 }
